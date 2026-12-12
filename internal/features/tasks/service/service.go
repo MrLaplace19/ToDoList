@@ -34,6 +34,10 @@ type TasksRepository interface{
 		task domain.Task,
 		id int,
 	)(domain.Task, error)
+	GetTaskForPatch(
+		ctx context.Context,
+		id int,
+	) (domain.Task, error)
 }
 
 func NewTasksService(

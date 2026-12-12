@@ -88,3 +88,11 @@ func FromContext(ctx context.Context) *Logger {
 
 	return log
 }
+
+func FromContextOr(ctx context.Context, fallback *Logger) *Logger{
+	log, ok := ctx.Value(key).(*Logger)
+	if ok && log!=nil{
+		return log
+	}
+	return fallback
+}

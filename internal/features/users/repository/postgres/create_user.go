@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/MrLaplace19/ToDoList/internal/core/domain"
+	"github.com/MrLaplace19/ToDoList/internal/features/users/repository"
 )
 
 func (r *UsersRepository) CreateUser(
@@ -21,7 +22,7 @@ func (r *UsersRepository) CreateUser(
 
 	row := r.pool.QueryRow(ctx, query, user.FullName, user.PhoneNumber)
 
-	var userModel UserModel
+	var userModel users_repository.UserModel
 
 	if err := row.Scan(
 		&userModel.ID,

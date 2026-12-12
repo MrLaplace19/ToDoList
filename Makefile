@@ -11,9 +11,11 @@ env-jenkins-down:
 
 env-up:
 	@docker compose up -d postgres-app
+	docker compose up -d redis-app
 
 env-down:
 	@docker compose down postgres-app
+	docker compose down redis-app
 
 env-cleanup:
 	@read -p "Are you sure you want to delete the database? (y/n): " confirm; \
@@ -66,6 +68,7 @@ migration-action:
 todoapp-run:
 	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
 	export POSTGRES_HOST=localhost && \
+	export REDIS_HOST=$${REDIS_HOST-127.0.0.1} && \
 	go mod tidy && \
 	go run ${PROJECT_ROOT}/cmd/todoapp/main.go
 
@@ -81,4 +84,4 @@ swagger-gen:
 		-g cmd/todoapp/main.go \
 		-o docs \
 		--parseInternal \
-		--parseDependency 
+		--parseDependency

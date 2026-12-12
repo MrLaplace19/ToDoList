@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/MrLaplace19/ToDoList/internal/core/domain"
+	"github.com/MrLaplace19/ToDoList/internal/features/users/repository"
 )
 
 func (r *UsersRepository) GetUsers(
@@ -29,9 +30,9 @@ func (r *UsersRepository) GetUsers(
 	}
 	defer rows.Close()
 
-	var userModels []UserModel
+	var userModels []users_repository.UserModel
 	for rows.Next() {
-		var userModel UserModel
+		var userModel users_repository.UserModel
 		err := rows.Scan(
 			&userModel.ID,
 			&userModel.Version,
@@ -47,6 +48,6 @@ func (r *UsersRepository) GetUsers(
 		return nil, fmt.Errorf("next rows: %w", err)
 	}
 
-	userDomains := UserDomainsFromModel(userModels)
+	userDomains := users_repository.UserDomainsFromModel(userModels)
 	return userDomains, nil
 }

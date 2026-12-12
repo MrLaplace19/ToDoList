@@ -23,6 +23,7 @@ type UsersRepository interface {
 		ctx context.Context,
 		userId int,
 	) (domain.User, error)
+	GetUserForPatch(ctx context.Context, userID int) (domain.User, error)
 	DeleteUser(
 		ctx context.Context,
 		userID int,

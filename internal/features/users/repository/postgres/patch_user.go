@@ -8,6 +8,7 @@ import (
 	"github.com/MrLaplace19/ToDoList/internal/core/domain"
 	core_errors "github.com/MrLaplace19/ToDoList/internal/core/errors"
 	core_postgres_pool "github.com/MrLaplace19/ToDoList/internal/core/repository/postgres/pool"
+	"github.com/MrLaplace19/ToDoList/internal/features/users/repository"
 )
 
 func (r *UsersRepository) PatchUser(
@@ -32,7 +33,7 @@ func (r *UsersRepository) PatchUser(
 		`
 
 	row := r.pool.QueryRow(ctx, query, user.FullName, user.PhoneNumber, userID, user.Version)
-	var userModel UserModel
+	var userModel users_repository.UserModel
 	err := row.Scan(
 		&userModel.ID,
 		&userModel.Version,

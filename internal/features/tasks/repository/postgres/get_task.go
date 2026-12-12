@@ -8,6 +8,7 @@ import (
 	"github.com/MrLaplace19/ToDoList/internal/core/domain"
 	core_errors "github.com/MrLaplace19/ToDoList/internal/core/errors"
 	core_postgres_pool "github.com/MrLaplace19/ToDoList/internal/core/repository/postgres/pool"
+	tasks_repository "github.com/MrLaplace19/ToDoList/internal/features/tasks/repository"
 )
 
 func (r *TasksRepository) GetTask(
@@ -24,7 +25,7 @@ func (r *TasksRepository) GetTask(
 		`
 
 		row := r.pool.QueryRow(ctx, query, id)
-		var taskModel TaskModel
+		var taskModel tasks_repository.TaskModel
 		err := row.Scan(
 			&taskModel.ID,
 				&taskModel.Version,
@@ -60,3 +61,7 @@ func (r *TasksRepository) GetTask(
 
 		return task, nil
 	}
+
+func (r *TasksRepository) GetTaskForPatch(ctx context.Context, id int) (domain.Task, error) {
+	return r.GetTask(ctx, id)
+}

@@ -8,6 +8,7 @@ import (
 	"github.com/MrLaplace19/ToDoList/internal/core/domain"
 	core_errors "github.com/MrLaplace19/ToDoList/internal/core/errors"
 	core_postgres_pool "github.com/MrLaplace19/ToDoList/internal/core/repository/postgres/pool"
+	"github.com/MrLaplace19/ToDoList/internal/features/users/repository"
 )
 
 func (r *UsersRepository) GetUser(
@@ -25,7 +26,7 @@ func (r *UsersRepository) GetUser(
 
 	row := r.pool.QueryRow(ctx, query, userId)
 
-	var userModel UserModel
+	var userModel users_repository.UserModel
 	err := row.Scan(
 		&userModel.ID,
 		&userModel.Version,
@@ -51,4 +52,8 @@ func (r *UsersRepository) GetUser(
 	}
 
 	return userDomain, nil
+}
+
+func (r *UsersRepository) GetUserForPatch(ctx context.Context, userID int) (domain.User, error) {
+	return r.GetUser(ctx, userID)
 }
