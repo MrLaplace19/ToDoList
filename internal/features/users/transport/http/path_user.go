@@ -70,6 +70,7 @@ func (h *UserHttpHandler) PatchUser(rw http.ResponseWriter, r *http.Request) {
 			err,
 			"failed to get userID path value",
 		)
+		return
 	}
 
 	var request PatchUserRequest

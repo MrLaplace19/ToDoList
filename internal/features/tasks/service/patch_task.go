@@ -12,7 +12,7 @@ func (s *TasksService) PatchTask(
 		patch domain.PatchTask,
 		id int,
 	)(domain.Task, error){
-		task, err := s.taskRepository.GetTask(ctx, id)
+		task, err := s.taskRepository.GetTaskForPatch(ctx, id)
 		if err!=nil{
 			return domain.Task{}, fmt.Errorf(
 				"Task get task: %w",

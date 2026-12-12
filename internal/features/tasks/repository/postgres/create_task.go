@@ -8,6 +8,7 @@ import (
 	"github.com/MrLaplace19/ToDoList/internal/core/domain"
 	core_errors "github.com/MrLaplace19/ToDoList/internal/core/errors"
 	core_postgres_pool "github.com/MrLaplace19/ToDoList/internal/core/repository/postgres/pool"
+	tasks_repository "github.com/MrLaplace19/ToDoList/internal/features/tasks/repository"
 )
 
 func (r *TasksRepository) CreateTask(
@@ -42,7 +43,7 @@ func (r *TasksRepository) CreateTask(
 			task.AuthorUserID,
 		)
 
-		var taskModel TaskModel
+		var taskModel tasks_repository.TaskModel
 
 		err := row.Scan(
 			&taskModel.ID,

@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/MrLaplace19/ToDoList/internal/core/domain"
+	tasks_repository "github.com/MrLaplace19/ToDoList/internal/features/tasks/repository"
 )
 
 func (r *TasksRepository) GetTasks(
@@ -30,9 +31,9 @@ func (r *TasksRepository) GetTasks(
 
 		defer rows.Close()
 
-		var taskModels []TaskModel
+		var taskModels []tasks_repository.TaskModel
 		for rows.Next(){
-			var taskModel TaskModel
+			var taskModel tasks_repository.TaskModel
 			err := rows.Scan(
 				&taskModel.ID,
 				&taskModel.Version,
@@ -53,6 +54,6 @@ func (r *TasksRepository) GetTasks(
 			return nil, fmt.Errorf("next rows: %w", err)
 		}
 
-		tasksDomain := tasksDomainFromModels(taskModels...)
+		tasksDomain := tasks_repository.TasksDomainFromModels(taskModels...)
 		return tasksDomain, nil
 	}

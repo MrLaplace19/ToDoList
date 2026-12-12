@@ -7,6 +7,9 @@ services:
     depends_on:
       postgres-app:
         condition: service_healthy
+      redis-app:
+        condition: service_healthy
+        required: false
     environment:
       - HTTP_ADDR=:5050
       - HTTP_SHUTDOWN_TIMEOUT=${HTTP_SHUTDOWN_TIMEOUT}
@@ -17,6 +20,7 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_TIMEOUT=10s
+      - REDIS_HOST=redis-app
     ports:
       - "5050:5050"
     volumes:
@@ -58,6 +62,28 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
   
+  redis-app:
+    image: redis:8.8.4-alpine3.23
+    container_name: todoapp-env-redis
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 64mb
+      - --maxmemory-policy
+      - allkeys-lru
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli PING | grep -qx PONG"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
   swagger:
     build:
       context: ${PROJECT_ROOT:-.}
@@ -69,4 +95,3 @@ services:
         ENTRYPOINT ["swag"]
     volumes:
       - ${PROJECT_ROOT:-.}:/code
-    
